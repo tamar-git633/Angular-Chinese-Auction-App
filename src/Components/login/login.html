@@ -1,0 +1,30 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>ברוכים הבאים</h2>
+      <p>התחברי למערכת הניהול שלך</p>
+    </div>
+
+    <div class="form-body">
+      <div class="input-group">
+        <label for="username">שם משתמש</label>
+        <input id="username" [(ngModel)]="username" name="username" type="text" placeholder="הקלידי שם משתמש...">
+      </div>
+
+      <div class="input-group">
+        <label for="password">סיסמה</label>
+        <input id="password" [(ngModel)]="password" name="password" type="password" placeholder="הקלידי סיסמה...">
+      </div>
+
+      <button class="btn-login" (click)="login()" [disabled]="isLoading">
+        {{ isLoading ? 'מתחבר...' : 'התחברות' }}
+      </button>
+
+      <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+      <p *ngIf="successMessage" class="success-message">{{ successMessage }}</p>
+    </div>
+   <div class="login-footer">
+  <a href="#" (click)="$event.preventDefault(); navigateToRegister()">עדיין לא רשום? הירשם עכשיו</a>
+</div>
+  </div>
+</div>

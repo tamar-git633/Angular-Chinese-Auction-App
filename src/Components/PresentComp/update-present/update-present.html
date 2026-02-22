@@ -1,0 +1,55 @@
+<div class="form-card">
+    <h2>עדכון מתנה</h2>
+    <div class="header-underline"></div>
+
+    <form [formGroup]="updatePresentForm" (ngSubmit)="onSubmit()">
+        <div class="inputs-box">
+            
+            <div *ngFor="let field of formFields" class="form-group">
+                <label>{{ field.label }}</label>
+                <input [type]="field.type" [formControlName]="field.name" class="form-control" [placeholder]="field.label">
+
+                <div *ngIf="updatePresentForm.get(field.name)?.invalid && updatePresentForm.get(field.name)?.touched"
+                    class="error-text">
+                    <small *ngIf="updatePresentForm.get(field.name)?.errors?.['required']">
+                        {{ field.errorMsg || 'שדה זה הוא חובה.' }}
+                    </small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>החלפת תמונה</label>
+                <input type="file" (change)="onFileSelected($event)" class="form-control" accept="image/*">
+                <div class="image-preview" *ngIf="base64Image">
+                    <img [src]="base64Image">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="categoryId">קטגוריה</label>
+                <select id="categoryId" formControlName="categoryId" class="form-control select-control">
+                    <option value="" disabled selected>-- בחר קטגוריה --</option>
+                    @for (category of categoryList; track category.id) {
+                    <option [value]="category.id">
+                        {{ category.name }}
+                    </option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="donorSelect">שם תורם</label>
+                <select id="donorSelect" formControlName="donorId" class="form-control select-control">
+                    <option value="" disabled selected hidden>בחר תורם מהרשימה</option>
+                    <option *ngFor="let d of donorsList" [value]="d?.id">
+                        {{ d?.firstName }} {{ d?.lastName }}
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" [disabled]="updatePresentForm.invalid" class="btn-submit">עדכן מתנה</button>
+        <button type="button" (click)="onCancel()" class="btn-cancel">בטל</button>
+    </form>
+</div>

@@ -1,0 +1,73 @@
+.loading{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+.purchases-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  direction: rtl; // התאמה לעברית
+}
+
+.purchase-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.purchase-info {
+  padding: 16px;
+
+  h3 {
+    margin: 0 0 12px 0;
+    color: #2c3e50;
+    font-size: 1.25rem;
+    border-bottom: 2px solid #f1f1f1;
+    padding-bottom: 8px;
+  }
+
+  p {
+    margin: 8px 0;
+    color: #555;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+
+    &::before {
+      font-weight: bold;
+      color: #7f8c8d;
+    }
+  }
+}
+.no-purchases {
+  text-align: center;
+  padding: 50px;
+  color: #999;
+  font-style: italic;
+}
+.goBackButton{
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    
+    &:hover {
+        background-color: #2980b9;
+    }
+}

@@ -1,0 +1,67 @@
+<div class="categories-container">
+  <button class="category-btn" (click)="getPresentsByCategory(0)">הצג הכל</button>
+  @for (category of categoriesList; track category.id) {
+  <button class="category-btn" (click)="getPresentsByCategory(category.id)">
+    {{ category.name }}
+  </button>
+  } @empty {
+  <p>טוען קטגוריות...</p>
+  }
+</div>
+
+<select class="sort-select" (change)="onSortChange($any($event.target).value)">
+  <option value="" disabled selected>מיין לפי...</option>
+  <option value="1">מחיר: נמוך לגבוה</option>
+  <option value="2">מחיר: גבוה לנמוך</option>
+  <option value="3">ללא מיון (ברירת מחדל)</option>
+  <option value="4">הכי פופולרי</option>
+</select>
+
+<div class="presents-container" *ngIf="presents && presents.length > 0; else loading">
+  @if (!flag) {
+  <div class="present-card" *ngFor="let p of presents">
+    <div class="present-image">
+      <img [src]="sanitizeImageUrl(p.pictureUrl)" [alt]="p.name">
+      <span class="category-badge">{{ getCategoryName(p.categoryId!) }}</span>
+      @if(personService.isAdmin()){
+      <button class="deletePresentButton" data-tooltip="מחיקת מתנה" (click)="deletePresent(p.id!)">
+      </button>
+      <button class="updatePresentButton" data-tooltip="עריכת פרטים" (click)="updatePresent(p.id!)">
+      </button>
+      <button class="seePurchasesOfPresentButton" data-tooltip="צפייה ברכישות" (click)="getPurchasesOfPresent(p.id!)">
+      </button>
+      }
+    </div>
+
+    <div class="present-info">
+      <h3>{{ p.name }}</h3>
+      <p class="description">{{ p.description }}</p>
+      <div class="footer">
+        <span class="price">{{ p.price }} ₪</span>
+        <button class="btn-details" (click)="addToBasket(personService.getPersonId()!, p.id!)">הוספה לסל</button>
+      </div>
+    </div>
+  </div> } @else {
+  <div class="present-card" *ngFor="let p of presentsOfCategory">
+    <div class="present-image">
+      <img [src]="sanitizeImageUrl(p.pictureUrl)" [alt]="p.name">
+      <span class="category-badge">{{ getCategoryName(p.categoryId!) }}</span>
+      @if(personService.isAdmin()){
+      <button class="deletePresentButton" (click)="deletePresent(p.id!)"></button>
+      <button class="updatePresentButton" (click)="updatePresent(p.id!)"></button>
+      }
+    </div>
+
+    <div class="present-info">
+      <h3>{{ p.name }}</h3>
+      <p class="description">{{ p.description }}</p>
+      <div class="footer">
+        <span class="price">{{ p.price }} ₪</span>
+      </div>
+    </div>
+  </div> }
+</div> <ng-template #loading>
+  <div class="loading-spinner">
+    <p>טוען נתונים</p>
+  </div>
+</ng-template>

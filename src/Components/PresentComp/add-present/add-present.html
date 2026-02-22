@@ -1,0 +1,46 @@
+<div class="form-card">
+    <h2>הוספת מתנה חדשה</h2>
+    <div class="header-underline"></div>
+
+    <form [formGroup]="addPresentForm" (ngSubmit)="onSubmit()">
+        
+        <div class="inputs-box">
+            
+            <div *ngFor="let field of formFields" class="form-group">
+                <label>{{ field.label }}</label>
+                <input [type]="field.type" [formControlName]="field.name" class="form-control" [placeholder]="'הכנס ' + field.label">
+
+                <div *ngIf="addPresentForm.get(field.name)?.invalid && addPresentForm.get(field.name)?.touched" class="error-text">
+                    <small>שדה חובה</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>בחר תמונה מהמחשב</label>
+                <input type="file" (change)="onFileSelected($event)" class="form-control file-input" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label>בחר קטגוריה</label>
+                <select formControlName="categoryId" class="form-control select-control">
+                    <option value="" disabled selected>-- בחר קטגוריה מהרשימה --</option>
+                    @for (category of categoriesList; track category.id) {
+                        <option [value]="category.id">{{ category.name }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>בחר תורם</label>
+                <select formControlName="donorId" class="form-control select-control">
+                    <option value="" disabled selected>-- בחר תורם מהרשימה --</option>
+                    <option *ngFor="let d of donorsList" [value]="d?.id">{{ d?.firstName }} {{ d?.lastName }}</option>
+                </select>
+            </div>
+        </div> 
+
+        <button type="submit" [disabled]="addPresentForm.invalid" class="btn-submit">
+            שמור מתנה
+        </button>
+    </form>
+</div>

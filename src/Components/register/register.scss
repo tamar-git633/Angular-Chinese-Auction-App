@@ -1,0 +1,105 @@
+/* מרכוז כל העמוד */
+:host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fdfaf5; /* רקע קרם בהיר מאוד כמו בתמונה */
+    direction: rtl;
+    font-family: 'Assistant', sans-serif;
+}
+
+/* הכרטיס הלבן הצר */
+.register-card {
+    width: 100%;
+    max-width: 420px; /* צר ומהודק בדיוק כמו בתמונה */
+    background: #ffffff;
+    border: 1.5px solid #e2c27d; /* מסגרת הזהב הדקה */
+    border-radius: 50px;       /* עיגול פינות עמוק ויוקרתי */
+    padding: 60px 50px;        /* רווח פנימי גדול למראה "נושם" */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03); /* צל כמעט בלתי מורגש */
+    text-align: center;
+}
+
+/* כותרת */
+h2 {
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 5px;
+    font-size: 1.5rem;
+}
+
+.header-underline {
+    width: 35px;
+    height: 2px;
+    background-color: #d4af37;
+    margin: 0 auto 40px;
+}
+
+/* עיצוב השדות */
+.form-group {
+    margin-bottom: 25px;
+    text-align: right;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    color: #000;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    padding-right: 5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #f0f0f0; /* מסגרת אינפוט עדינה */
+    border-radius: 15px;      /* אינפוטים מעוגלים */
+    background-color: #ffffff;
+    font-size: 1rem;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* אפקט פוקוס - מסגרת זהב כשלוחצים */
+.form-control:focus {
+    border-color: #d4af37;
+    background-color: #fffdfa;
+}
+
+/* כפתור ה-Submit (הקרם הבהיר מהתמונה) */
+.btn-submit {
+    width: 100%;
+    padding: 18px;
+    background-color: #f4eee0; /* צבע Nude/קרם מהתמונה */
+    color: #c4a47c;            /* טקסט בזהב מעושן */
+    border: none;
+    border-radius: 40px;       /* כפתור עגול לגמרי */
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-submit:hover:not(:disabled) {
+    background-color: #ebe2cf;
+    transform: translateY(-1px);
+}
+
+.btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #eee;
+    color: #999;
+}
+
+/* הודעות שגיאה */
+.error-text {
+    color: #d9534f;
+    font-size: 0.75rem;
+    margin-top: 5px;
+    display: block;
+}

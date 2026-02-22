@@ -1,0 +1,51 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+
+  // הגדרת ה-Theme של Material 3
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,   // צבע ראשי
+      tertiary: mat.$orange-palette, // צבע משני (קרוב לזהב)
+      theme-type: light,             // סוג ערכת נושא
+    ),
+    typography: (
+      brand-family: 'Assistant',     // פונט Assistant מתאים יותר לעברית
+      plain-family: 'Assistant',
+    ),
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: light;
+
+  // שימוש במשתני המערכת של Material לעיצוב הגלובלי
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  
+  // הגדרת פונט Assistant כברירת מחדל לכל האפליקציה
+  font-family: 'Assistant', 'Roboto', sans-serif;
+  
+  margin: 0;
+  height: 100%;
+}
+
+/* --- הגדרות גלובליות נוספות לעיצוב המכובד שלך --- */
+
+// מוודא שהדיאלוגים של Material יראו טוב ב-RTL
+.cdk-overlay-pane {
+  direction: rtl;
+}
+
+// עיצוב גלובלי לכפתורי Material כדי שיתאימו לזהב ושחור
+.mat-mdc-raised-button.mat-primary {
+  --mdc-filled-button-container-color: #1a1a1a; // שחור פחם
+  --mdc-filled-button-label-text-color: #d4af37; // זהב
+}
+
+.mat-mdc-raised-button.mat-accent, .mat-mdc-raised-button.mat-warn {
+  --mdc-filled-button-container-color: #d4af37; // זהב
+  --mdc-filled-button-label-text-color: #1a1a1a; // שחור
+}

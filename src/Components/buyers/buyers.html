@@ -1,0 +1,43 @@
+<div class="people-container" dir="rtl">
+  <div class="table-card">
+    
+    <ng-container *ngIf="buyers | async as buyersList; else loading">
+      
+      <div *ngIf="buyersList.length > 0; else noData">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>שם פרטי</th>
+              <th>שם משפחה</th>
+              <th>כתובת מייל</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let buyer of buyersList">
+              <td class="id-column">#{{ buyer.id }}</td>
+              <td>{{ buyer.firstName }}</td>
+              <td>{{ buyer.lastName }}</td>
+              <td>{{ buyer.email}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #noData>
+        <div class="empty-state" style="padding: 20px; text-align: center;">
+          <p>לא נמצאו קונים ברשימה.</p>
+        </div>
+      </ng-template>
+
+    </ng-container>
+
+    <ng-template #loading>
+      <div class="loading-state" style="padding: 40px; text-align: center;">
+        <div class="gold-spinner"></div>
+        <p>טוען נתונים מהשרת...</p>
+      </div>
+    </ng-template>
+
+  </div>
+</div>

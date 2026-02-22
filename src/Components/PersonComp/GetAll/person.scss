@@ -1,0 +1,91 @@
+.people-container {
+  padding: 30px;
+  background-color: #fcfcfc;
+  direction: rtl;
+  font-family: 'Assistant', sans-serif;
+}
+
+.table-card {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  overflow: hidden; // דואג שהפינות המעוגלות יעבדו
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 1rem;
+  
+  thead tr {
+    background-color: #1a1a1a; // שחור עמוק
+    color: #d4af37; // זהב
+    text-align: right;
+    font-weight: bold;
+  }
+
+  th, td {
+    padding: 15px 25px;
+  }
+
+  th {
+    border-bottom: 3px solid #b38728;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #f1f1f1;
+    transition: all 0.2s ease;
+
+    &:last-of-type {
+      border-bottom: 2px solid #1a1a1a;
+    }
+
+    &:hover {
+      background-color: rgba(212, 175, 55, 0.05); // צהבהב-זהב עדין מאוד
+      cursor: pointer;
+    }
+  }
+
+  .id-column {
+    font-weight: 700;
+    color: #b38728;
+    width: 80px;
+  }
+}
+
+/* עיצוב למצב טעינה */
+.loading-state {
+  text-align: center;
+  padding: 60px;
+  color: #1a1a1a;
+
+  .gold-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #d4af37;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* התאמה למובייל */
+@media (max-width: 600px) {
+  .people-container {
+    padding: 10px;
+  }
+  
+  .styled-table th, .styled-table td {
+    padding: 12px 15px;
+  }
+}

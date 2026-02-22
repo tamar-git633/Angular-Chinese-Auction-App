@@ -1,0 +1,143 @@
+/* מרכז את כל העמוד */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #fdfaf5; 
+  direction: rtl;
+  font-family: 'Assistant', sans-serif;
+  padding: 20px;
+}
+
+/* הכרטיס הלבן הראשי */
+.form-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border: 1px solid #e2c27d;
+  border-radius: 40px;
+  padding: 50px 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+  text-align: center;
+}
+
+h2 {
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 5px;
+}
+
+.header-underline {
+  width: 40px;
+  height: 3px;
+  background-color: #d4af37;
+  margin: 0 auto 35px;
+  border-radius: 2px;
+}
+
+.inputs-box {
+  text-align: right;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    font-weight: 700;
+    color: #333;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    padding-right: 5px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid #f0f0f0;
+    border-radius: 15px;
+    background-color: #fdfdfd;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.3s ease;
+
+    &:focus {
+      border-color: #d4af37;
+      background-color: #fff;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.1);
+    }
+  }
+}
+
+/* סגנון לסלקטים */
+.select-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d4af37' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C2.185 5.355 2.398 5 2.851 5h9.458c.465 0 .678.355.413.658l-4.796 5.482a.503.503 0 0 1-.77 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 20px center;
+}
+
+/* כפתור עדכון */
+.btn-submit {
+  width: 100%;
+  padding: 18px;
+  background-color: #bcbcbc;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #a0a0a0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* הודעות שגיאה */
+.error-text {
+  color: #e74c3c;
+  font-size: 0.75rem;
+  margin-top: 5px;
+  padding-right: 5px;
+}
+
+/* תצוגה מקדימה של תמונה */
+.image-preview {
+  margin-top: 15px;
+  img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e2c27d;
+  }
+}
+.btn-cancel{
+  width: 100%;
+  padding: 18px;
+  background-color: #e0e0e0;
+  color: #333;
+  border: none;
+  border-radius: 40px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+
+  &:hover {
+    background-color: #cfcfcf;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+}

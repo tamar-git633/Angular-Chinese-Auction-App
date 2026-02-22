@@ -1,0 +1,39 @@
+<div class="page-container" dir="rtl">
+  <header class="page-header">
+    <h2>פירוט רכישות עבור מתנה</h2>
+  </header>
+
+  <div class="purchases-container" *ngIf="purchasesList && purchasesList.length > 0; else noData">
+    <div class="purchase-card" *ngFor="let purchase of purchasesList">
+      <div class="purchase-info">
+        <div class="card-header">
+          <h3>רכישה מספר {{ purchase.id }}</h3>
+          <span class="badge">בוצע</span>
+        </div>
+        
+        <div class="info-row">
+          <span class="label">תאריך רכישה:</span>
+          <span class="value">{{ purchase.purchaseDate | date:'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">קוד רוכש:</span>
+          <span class="value">{{ purchase.personId }}</span>
+        </div>
+
+        <div class="info-row" *ngIf="purchase.person">
+          <span class="label">שם הרוכש:</span>
+          <span class="value">{{ purchase.person.firstName }} {{ purchase.person.lastName }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button (click)="goBack()" class="goBackButton">חזרה לרשימת המתנות</button>
+
+  <ng-template #noData>
+    <div class="no-purchases">
+      <div class="icon-placeholder">ℹ️</div>
+      <p>לא נמצאו רכישות עבור מתנה זו במערכת.</p>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <div class="logo">מכירה סינית</div>
+  <div class="nameOfPerson">שלום {{ personService.getPersonName() }} </div>
+  <ul class="nav-links">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">דף הבית</a></li>
+
+    <li><a routerLink="/api/person/register" routerLinkActive="active">הרשמה</a></li>
+    @if(!personService.isLoggedIn()){
+    <li><a routerLink="/api/person/login" routerLinkActive="active">התחברות</a></li>
+    }
+    @if(personService.isLoggedIn()){
+    <li><a (click)="logout()" routerLinkActive="active">התנתקות</a></li>
+    <li><a routerLink="/api/basket" routerLinkActive="active">הסל שלי</a></li>
+    }
+    <li><a routerLink="/api/present/getAll" routerLinkActive="active">מתנות</a></li>
+    @if(personService.isAdmin()){
+    <li><a routerLink="/api/present/add" routerLinkActive="active">הוסף מתנה</a></li>
+    <li><a routerLink="/api/donor/getAll" routerLinkActive="active">תורמים</a></li>
+    <li><a routerLink="/api/person/getall" routerLinkActive="active">משתמשים</a></li>
+    <li><a routerLink="/api/buyers" routerLinkActive="active">רשימת רוכשים</a></li>
+    <li><a routerLink="/admin-lottery" routerLinkActive="active">לוח בקרה הגרלות</a></li>
+    }
+  </ul>
+</nav>

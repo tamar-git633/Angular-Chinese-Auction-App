@@ -1,0 +1,59 @@
+<div class="admin-container" dir="rtl">
+    <header class="admin-header">
+        <h1>לוח בקרה: הגרלות ודוחות</h1>
+        <p>ניהול זכיות וסיכום הכנסות מכירה</p>
+    </header>
+
+    <section class="revenue-section">
+        <div class="revenue-card shadow-sm">
+            <div class="card-icon">💰</div>
+            <div class="card-content">
+                <h3>סך הכנסות מהמכירה</h3>
+                <p class="revenue-amount">{{ totalRevenue | currency:'ILS':'symbol':'1.0-0' }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="table-section">
+        <div class="table-card shadow-sm">
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>שם המתנה</th>
+                        <th>מחיר כרטיס</th>
+                        <th>מספר רוכשים</th>
+                        <th>סטטוס</th>
+                        <th>שם הזוכה</th>
+                        <th>פעולה</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let present of presents">
+                        <td><strong>{{ present.name }}</strong></td>
+                        <td>{{ present.price }} ₪</td>
+                        <td>{{ present.purchacesAmount || 0 }}</td>
+                        <td>
+                            <span class="status-badge"
+                                [ngClass]="(present.winnerId > 0 || present.winnerName) ? 'status-done' : 'status-pending'">
+                                {{ (present.winnerId > 0 || present.winnerName) ? 'הגרלה הושלמה' : 'ממתין להגרלה' }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="winner-name" *ngIf="present.winnerId > 0 || present.winnerName; else noWinner">
+                                🏆 {{ present.winnerName || 'זוכה רשום (ID: ' + present.winnerId + ')' }}
+                            </span>
+                            <ng-template #noWinner>---</ng-template>
+                        </td>
+                        <td>
+                            <button class="btn-run-lottery"
+                                [disabled]="present.winnerId > 0 || present.winnerName || !present.purchacesAmount"
+                                (click)="runLottery(present.id)">
+                                {{ (present.winnerId > 0 || present.winnerName) ? 'הגרלה הושלמה' : 'בצע הגרלה' }}
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>

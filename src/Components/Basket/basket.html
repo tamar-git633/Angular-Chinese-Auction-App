@@ -1,0 +1,55 @@
+<div class="luxury-basket-container">
+    <h2 class="basket-title">הסל שלי 🛒</h2>
+     <button class="go-shopping-btn" *ngIf="basketItems && basketItems.length > 0 else emptyBasket" (click)="router.navigate(['/api/present/getAll'])">
+                <span class="arrow2">→</span>
+                חזרה לבחירת מתנות
+            </button>
+
+    <div *ngIf="basketItems && basketItems.length > 0;" class="basket-grid">
+        <div class="basket-card" *ngFor="let item of basketItems">
+            <div class="item-info">
+                <img [src]="sanitizeImageUrl(item.pictureUrl)" alt="product image" class="item-img">
+                <div class="item-details">
+                    <h3 class="item-name">{{ item.name }}</h3>
+                    <p class="item-price">₪{{ item.price }}</p>
+                </div>
+            </div>
+            <div class="item-total">
+                <span>סה"כ: ₪{{ item.price * item.quantity }}</span>
+            </div>
+            <div class="quantity-controls">
+                <button class="qty-btn minus" (click)="remove(item)">
+                    −
+                </button>
+                <span class="qty-number">{{ item.quantity }}</span>
+                <button class="qty-btn plus" (click)="add(item)">
+                    +
+                </button>
+            </div>
+
+
+            <button class="remove-btn danger" (click)="clearItemCompletely(personService.getPersonId()!, item.id)">
+                🗑️ הסר מוצר
+            </button>
+        </div>
+
+        <div class="basket-summary">
+            <div class="total-line">
+                <h3>סה"כ לתשלום:</h3>
+                <span class="final-price">₪{{ calculateTotal() }}</span>
+            </div>
+            <button class="checkout-btn" (click)="addPurchase()">המשך לתשלום</button>
+        </div>
+    </div>
+
+    <ng-template #emptyBasket>
+        <div class="empty-state">
+            <div class="empty-icon">🎁</div>
+            <p>הסל שלך עדיין ריק...</p>
+            <button class="go-shopping-btn" (click)="router.navigate(['/api/present/getAll'])">
+                <span class="arrow">→</span>
+                חזרה לבחירת מתנות
+            </button>
+        </div>
+    </ng-template>
+</div>
